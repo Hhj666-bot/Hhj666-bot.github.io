@@ -69,6 +69,7 @@
           </ul>
           <p class="tags">Electron · React · TypeScript · SQLite</p>
           <p class="note" data-i18n="hiveNote">Built on <a href="https://github.com/tonyAmadeus/offAice">offAice</a>.</p>
+          <details><summary data-i18n="hiveCaseTitle">How tool access works</summary><p data-i18n="hiveCase">The React interface shows available tools, while a separate Electron service runs each agent. I fixed a bug that prevented DeepSeek Harness from receiving tool capabilities through its MCP session. I also added runtime diagnostics so users can check the local setup before starting a task.</p></details>
           <p><a class="button" href="https://github.com/Hhj666-bot/HiveLab" data-i18n="viewSource">View source</a></p>
         </div>
         <div class="house" aria-hidden="true">
@@ -93,6 +94,7 @@
             <div><dt>47</dt><dd data-i18n="fact3">game server tests</dd></div>
           </dl>
           <p class="tags">Java 21 · NeoForge 1.21.1</p>
+          <details><summary data-i18n="squadCaseTitle">Selecting a squad across pages</summary><p data-i18n="squadCase">The command panel shows four units at a time. Players can select two soldiers on page one, add a third on page two and assign all three to a squad. Orders stay disabled until every selected soldier belongs to a squad.</p></details>
           <p><a class="button" href="https://github.com/Hhj666-bot/Ashen-Draft" data-i18n="viewSource">View source</a></p>
         </div>
         <figure>
@@ -159,6 +161,7 @@
         <article class="card glass reading">
           <h3>Dayline</h3>
           <p data-i18n="daylineBody">Switch between a daily plan and a weekly timetable. Set recurring classes, check for overlaps and export to PDF, PNG or a calendar file. Events stay in your browser.</p>
+          <details><summary data-i18n="dayCaseTitle">How overlapping classes fit</summary><p data-i18n="dayCase">A 9–11 lecture and a 10–11 lab appear side by side. A seminar starting at 11 gets the full width. Dayline groups overlapping events and reuses a column as soon as its previous event ends. For weekly repeats, it checks at most seven days within the shared date range.</p></details>
           <p class="links"><a class="button primary" href="dayline/" data-i18n="tryOnline">Try it online</a><a class="button" href="https://github.com/Hhj666-bot/Dayline" data-i18n="source">Source</a></p>
         </article>
         <article class="card glass reading">
@@ -177,7 +180,7 @@
     </div>
   </footer>
 
-  <script src="main.js?v=5"></script>
+  <script src="main.js?v=6"></script>
   <script src="glass.js?v=4"></script>
 </body>
 </html>
