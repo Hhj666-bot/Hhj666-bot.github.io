@@ -148,7 +148,6 @@
       "capTools": "解决日常小事的工具。",
       "backTop": "回到顶部 ↑",
       "heroIntro": "我开发了两款日常使用的工具。Dayline 帮学生发现课表冲突，HiveLab 让开发者在一个窗口中审阅多个编程助手的改动。",
-      "heroStatus": "求职方向 · 前端与全栈开发实习",
       "heroResearch": "试用 Dayline",
       "hiveBody": "HiveLab 将 Claude Code、Codex 和 DeepSeek Harness 接入同一款桌面应用。各助手独立登录，开发者可以集中审批任务、检查文件差异并验收结果。",
       "hivePoint1": "为三种编程助手提供统一的插件与 Skill 管理界面。",
