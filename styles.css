@@ -442,3 +442,15 @@ footer { padding-bottom: 32px; }
 @media (prefers-contrast: more) {
   :root { --muted: var(--ink); --rim: var(--ink); }
 }
+
+.hero-intro { max-width: 59ch; margin-top: 20px; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.6; }
+.hero { padding-top: clamp(40px, 8vh, 96px); padding-bottom: clamp(64px, 12vh, 140px); }
+.hero .status { margin-top: 18px; }
+.feature .note { margin-bottom: 16px; }
+@media (max-width: 520px) {
+  .hero .actions { gap: 8px; }
+  .hero .button { padding: 9px 12px; font-size: 14px; }
+  .hero .status { font-size: 13px; }
+  .top nav { gap: 8px; font-size: 13px; }
+  .brand span { display: none; }
+}
