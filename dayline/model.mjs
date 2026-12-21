@@ -12,28 +12,28 @@ export function validDate(s) {
 export const minutes = (s) => Number(s.slice(0, 2)) * 60 + Number(s.slice(3));
 export function validate(e) {
   if (!e || typeof e.title !== 'string' || !e.title.trim() || e.title.length > 100)
-    throw Error('请填写名称 / Please enter a title');
+    throw Error('errTitle');
   if (!validDate(e.date) || !['course', 'study', 'life'].includes(e.category))
-    throw Error('日期或类型无效 / Invalid date or category');
+    throw Error('errDate');
   if (
     ![e.start, e.end].every(
       (s) => typeof s === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(s),
     ) ||
     e.end <= e.start
   )
-    throw Error('结束时间必须晚于开始时间 / End must be after start');
+    throw Error('errTime');
   if (
     typeof e.repeat !== 'boolean' ||
     (e.repeat && (!validDate(e.until) || e.until < e.date))
   )
-    throw Error('请选择有效的重复截止日期 / Choose a valid repeat end date');
+    throw Error('errUntil');
   if (
     typeof e.location !== 'string' ||
     e.location.length > 100 ||
     typeof e.notes !== 'string' ||
     e.notes.length > 500
   )
-    throw Error('地点或备注过长 / Location or notes too long');
+    throw Error('errLength');
   return e;
 }
 export function occurs(e, date) {
@@ -118,7 +118,7 @@ function foldLine(line) {
   }
   return output + part;
 }
-export function exportWeek(events, selected, now = new Date()) {
+export function exportWeek(events, selected, now = new Date(), calendarName = 'Weekly schedule') {
   const dates = weekDates(selected),
     stamp = now
       .toISOString()
@@ -130,7 +130,7 @@ export function exportWeek(events, selected, now = new Date()) {
     'PRODID:-//Dayline//Weekly Planner//ZH',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    'X-WR-CALNAME:每周行程 / Weekly schedule',
+    `X-WR-CALNAME:${icsEscape(calendarName)}`,
   ];
   for (const date of dates)
     for (const e of events

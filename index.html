@@ -6,7 +6,10 @@
   <title>hhj · Web and Desktop Development</title>
   <meta name="description" content="Projects by hhj, a computer science and engineering student at CUHK-Shenzhen. Explore HiveLab, try Dayline and compare matchmaking algorithms.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -27,7 +30,10 @@
         <a href="#research" data-i18n="navResearch">Research</a>
         <a href="#tools" data-i18n="navTools">Tools</a>
       </nav>
-      <button class="chip lang" type="button" lang="zh-CN" aria-label="切换到中文">中文</button>
+      <button class="chip lang" type="button" aria-label="Language: English. Switch to Chinese">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9s1.3-6.3 3.9-9z"/></svg>
+        <span class="lang-code">EN</span>
+      </button>
       <button class="chip theme" type="button" data-i18n-attr="aria-label:themeLabel" aria-label="Toggle light and dark mode">
         <span aria-hidden="true"></span>
       </button>
@@ -43,8 +49,9 @@
 
   <main id="main">
     <section class="hero wrap">
+      <div class="hero-main">
       <p class="eyebrow" data-i18n="heroEyebrow">hhj  /  Computer Science and Engineering · CUHK-Shenzhen</p>
-      <h1 data-i18n="heroTitle">Web and desktop<br>development</h1>
+      <h1 data-i18n="heroTitle">Web and desktop<br><em>development</em></h1>
       <p class="hero-intro" data-i18n="heroIntro">I build tools for planning and coding. Dayline helps students spot timetable conflicts, and HiveLab lets developers review work from multiple coding agents in one window.</p>
       <p class="status glass"><span class="dot" aria-hidden="true"></span><span data-i18n="heroStatus">Open to front-end and full-stack internships</span></p>
       <div class="actions">
@@ -52,10 +59,35 @@
         <a class="button glass" href="dayline/" data-i18n="heroResearch">Try Dayline</a>
         <a class="button glass" href="https://github.com/Hhj666-bot">GitHub</a>
       </div>
+      </div>
+
+      <aside class="profile glass reading" data-i18n-attr="aria-label:profileLabel" aria-label="At a glance">
+        <div class="profile-head">
+          <span class="avatar" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#mark"/></svg></span>
+          <div>
+            <p class="profile-name">hhj</p>
+            <p class="profile-sub" data-i18n="profileSub">CSE undergraduate · CUHK-Shenzhen</p>
+          </div>
+        </div>
+        <dl class="profile-rows">
+          <div><dt data-i18n="rowGrad">Graduating</dt><dd data-i18n="rowGradValue">July 2027 (expected)</dd></div>
+          <div><dt data-i18n="rowFocus">Focus</dt><dd data-i18n="rowFocusValue">Front-end · Desktop apps · Developer tools</dd></div>
+          <div><dt data-i18n="rowStack">Stack</dt><dd><ul class="tags"><li>TypeScript</li><li>React</li><li>Electron</li><li>Canvas</li><li>SQLite</li></ul></dd></div>
+        </dl>
+        <ul class="stats">
+          <li><strong>230+</strong><span data-i18n="stat1">automated tests in HiveLab</span></li>
+          <li><strong>−47%</strong><span data-i18n="stat2">scheduler code after refactor</span></li>
+          <li><strong>500k</strong><span data-i18n="stat3">simulated matches in our benchmark</span></li>
+        </ul>
+      </aside>
     </section>
 
     <section id="projects" class="wrap stack">
-      <h2 class="section-label" data-i18n="labelProjects">Projects</h2>
+      <header class="section-head">
+        <span class="section-num" aria-hidden="true">01</span>
+        <h2 data-i18n="labelProjects">Projects</h2>
+        <p data-i18n="capProjects">Apps I design, build and maintain.</p>
+      </header>
 
       <article class="panel glass reading feature">
         <div>
@@ -67,7 +99,7 @@
             <li data-i18n="hivePoint2">Added runtime diagnostics, response times and token usage to help trace slow replies.</li>
             <li data-i18n="hivePoint3">Refactored the scheduler from 5,136 to 2,747 lines and maintained over 230 automated tests.</li>
           </ul>
-          <p class="tags">Electron · React · TypeScript · SQLite</p>
+          <ul class="tags"><li>Electron</li><li>React</li><li>TypeScript</li><li>SQLite</li></ul>
           <p class="note" data-i18n="hiveNote">Built on <a href="https://github.com/tonyAmadeus/offAice">offAice</a>.</p>
           <details><summary data-i18n="hiveCaseTitle">How tool access works</summary><p data-i18n="hiveCase">The React interface shows available tools, while a separate Electron service runs each agent. I fixed a bug that prevented DeepSeek Harness from receiving tool capabilities through its MCP session. I also added runtime diagnostics so users can check the local setup before starting a task.</p></details>
           <p><a class="button" href="https://github.com/Hhj666-bot/HiveLab" data-i18n="viewSource">View source</a></p>
@@ -93,7 +125,7 @@
             <div><dt>8</dt><dd data-i18n="fact2">persistent squads</dd></div>
             <div><dt>47</dt><dd data-i18n="fact3">game server tests</dd></div>
           </dl>
-          <p class="tags">Java 21 · NeoForge 1.21.1</p>
+          <ul class="tags"><li>Java 21</li><li>NeoForge 1.21.1</li></ul>
           <details><summary data-i18n="squadCaseTitle">Selecting a squad across pages</summary><p data-i18n="squadCase">The command panel shows four units at a time. Players can select two soldiers on page one, add a third on page two and assign all three to a squad. Orders stay disabled until every selected soldier belongs to a squad.</p></details>
           <p><a class="button" href="https://github.com/Hhj666-bot/Ashen-Draft" data-i18n="viewSource">View source</a></p>
         </div>
@@ -105,7 +137,11 @@
     </section>
 
     <section id="research" class="wrap stack">
-      <h2 class="section-label" data-i18n="labelResearch">Research</h2>
+      <header class="section-head">
+        <span class="section-num" aria-hidden="true">02</span>
+        <h2 data-i18n="labelResearch">Research</h2>
+        <p data-i18n="capResearch">A course project on matchmaking, with all the data.</p>
+      </header>
 
       <article class="panel glass reading">
         <p class="eyebrow" data-i18n="researchEyebrow">ECE3280 four-person course project</p>
@@ -156,7 +192,11 @@
     </section>
 
     <section id="tools" class="wrap stack">
-      <h2 class="section-label" data-i18n="labelTools">Tools</h2>
+      <header class="section-head">
+        <span class="section-num" aria-hidden="true">03</span>
+        <h2 data-i18n="labelTools">Tools</h2>
+        <p data-i18n="capTools">Small utilities for everyday tasks.</p>
+      </header>
       <div class="grid two">
         <article class="card glass reading">
           <h3>Dayline</h3>
@@ -176,11 +216,11 @@
   <footer class="wrap">
     <div class="foot glass">
       <p data-i18n="footer">hhj · CUHK-Shenzhen CSE</p>
-      <p><a href="https://github.com/Hhj666-bot">github.com/Hhj666-bot</a></p>
+      <p><a href="https://github.com/Hhj666-bot">github.com/Hhj666-bot</a><span class="sep" aria-hidden="true">·</span><a href="#main" data-i18n="backTop">Back to top ↑</a></p>
     </div>
   </footer>
 
-  <script src="main.js?v=6"></script>
+  <script src="main.js?v=7"></script>
   <script src="glass.js?v=4"></script>
 </body>
 </html>

@@ -132,7 +132,21 @@
     dayCase: "上午 9 点到 11 点的讲座与 10 点到 11 点的实验课并排显示，11 点开始的研讨课恢复整行宽度。Dayline 按重叠时段分组，一列里的课程结束后就能复用该列。判断每周重复的课程是否冲突时，只需在共同有效期内检查最多 7 天。",
     dayCaseTitle: "重叠的课怎么排",
       "heroEyebrow": "hhj  /  香港中文大学（深圳）· 计算机科学与工程",
-      "heroTitle": "Web 与桌面应用开发",
+      "heroTitle": "Web 与桌面<br><em>应用开发</em>",
+      "profileLabel": "个人概览",
+      "profileSub": "计算机科学与工程本科 · 香港中文大学（深圳）",
+      "rowGrad": "毕业时间",
+      "rowGradValue": "2027 年 7 月（预计）",
+      "rowFocus": "方向",
+      "rowFocusValue": "前端 · 桌面应用 · 开发者工具",
+      "rowStack": "技术栈",
+      "stat1": "项 HiveLab 自动化测试",
+      "stat2": "重构后调度模块代码量",
+      "stat3": "场基准实验模拟对局",
+      "capProjects": "我设计、开发并持续维护的应用。",
+      "capResearch": "一个关于匹配机制的课程项目，数据全部公开。",
+      "capTools": "解决日常小事的工具。",
+      "backTop": "回到顶部 ↑",
       "heroIntro": "我开发了两款日常使用的工具。Dayline 帮学生发现课表冲突，HiveLab 让开发者在一个窗口中审阅多个编程助手的改动。",
       "heroStatus": "求职方向 · 前端与全栈开发实习",
       "heroResearch": "试用 Dayline",
@@ -197,17 +211,15 @@
       title: 'hhj · Web 与桌面应用开发',
       description: '香港中文大学（深圳）计算机科学与工程本科生 hhj 的作品集，包含 HiveLab、Dayline 和匹配机制实验。',
       langCode: 'zh-CN',
-      switchTo: 'EN',
-      switchLabel: 'Switch to English',
-      switchLang: 'en',
+      code: '中文',
+      switchLabel: '语言：中文。切换到英文 / Switch to English',
     },
     en: {
       title: document.title,
       description: document.querySelector('meta[name="description"]').content,
       langCode: 'en',
-      switchTo: '中文',
-      switchLabel: '切换到中文',
-      switchLang: 'zh-CN',
+      code: 'EN',
+      switchLabel: 'Language: English. Switch to Chinese',
     },
   };
 
@@ -365,8 +377,7 @@
     attributeNodes.forEach((item) => { item.node.setAttribute(item.attribute, item[lang]); });
 
     const button = document.querySelector('.lang');
-    button.textContent = page.switchTo;
-    button.lang = page.switchLang;
+    button.querySelector('.lang-code').textContent = page.code;
     button.setAttribute('aria-label', page.switchLabel);
 
     renderBars();

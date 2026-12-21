@@ -2,7 +2,7 @@
 // Byte offsets are calculated from Uint8Array lengths, not string lengths.
 export function singlePagePdf(jpeg, width, height) {
   if (!(jpeg instanceof Uint8Array) || jpeg[0] !== 255 || jpeg[1] !== 216) {
-    throw new Error('无效的日历图像 / Invalid calendar image');
+    throw new Error('exInvalidImage');
   }
   const encode = (text) => new TextEncoder().encode(text);
   const chunks = [encode('%PDF-1.4\n')];

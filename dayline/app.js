@@ -10,6 +10,7 @@ import {
   layoutEvents,
   exportWeek,
 } from './model.mjs';
+import { t, lang, errorText, applyStatic, setLang, onExternalChange } from './i18n.mjs';
 const $ = (s) => document.querySelector(s),
   f = $('#form'),
   dialog = $('#editor'),
@@ -27,23 +28,14 @@ try {
     return e;
   });
 } catch {
-  $('#notice').textContent =
-    '无法读取保存的数据，请勿清除浏览器数据。 / Unable to load saved data; please keep browser data intact.';
+  $('#notice').textContent = t('loadFailed');
 }
 const esc = (s) =>
   String(s).replace(
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   );
-const days = [
-  '周日 / Sun',
-  '周一 / Mon',
-  '周二 / Tue',
-  '周三 / Wed',
-  '周四 / Thu',
-  '周五 / Fri',
-  '周六 / Sat',
-];
+const dayName = (date) => t('days')[parse(date).getDay()];
 const onDate = (date) =>
   events.filter((e) => occurs(e, date)).sort((a, b) => a.start.localeCompare(b.start));
 const conflictOn = (e, date) =>
@@ -53,8 +45,8 @@ function card(e, date) {
     <span class="time">${e.start}–${e.end}</span
     ><strong>${esc(e.title)}</strong>${e.location
       ? /* HTML */ `<small>${esc(e.location)}</small>`
-      : ''}${e.repeat ? '<small>↻ 每周 / Weekly</small>' : ''}${conflictOn(e, date)
-      ? '<small class="conflict">⚠ 时间冲突 / Conflict</small>'
+      : ''}${e.repeat ? `<small>${t('weekly')}</small>` : ''}${conflictOn(e, date)
+      ? `<small class="conflict">${t('conflict')}</small>`
       : ''}
   </button>`;
 }
@@ -71,7 +63,7 @@ function timeline(week) {
       >`,
   ).join('');
   return /* HTML */ `<div class="time-grid">
-    <div class="time-header">时间<br />Time</div>
+    <div class="time-header">${t('time')}</div>
     ${week
       .map(
         (day) =>
@@ -79,7 +71,7 @@ function timeline(week) {
             class="day-head ${day === selected ? 'chosen' : ''}"
             data-day="${day}"
           >
-            ${days[parse(day).getDay()]}<strong>${parse(day).getDate()}</strong>
+            ${dayName(day)}<strong>${parse(day).getDate()}</strong>
           </button>`,
       )
       .join('')}
@@ -109,7 +101,7 @@ function timeline(week) {
                     ><strong>${esc(e.title)}</strong>${e.location
                       ? /* HTML */ `<small>${esc(e.location)}</small>`
                       : ''}${conflictOn(e, day)
-                      ? '<small class="conflict">冲突 / Conflict</small>'
+                      ? `<small class="conflict">${t('conflictShort')}</small>`
                       : ''}
                   </button>`,
               )
@@ -130,7 +122,7 @@ function render() {
   });
   $('#selectedDate').value = selected;
   $('#range').textContent =
-    view === 'week' ? `${week[0]} — ${week[6]}` : `${selected} · ${days[date.getDay()]}`;
+    view === 'week' ? `${week[0]} — ${week[6]}` : `${selected} · ${dayName(selected)}`;
   $('#weekView').classList.toggle('active', view === 'week');
   $('#dayView').classList.toggle('active', view === 'day');
   const daily = onDate(selected);
@@ -139,13 +131,13 @@ function render() {
       ? timeline(week)
       : /* HTML */ `<div class="daily-list">
           ${daily.map((e) => card(e, selected)).join('') ||
-          '<div class="empty">今天，留给新的可能。<br>A clear day, a fresh start.<br><br><button data-new="true">＋ 添加安排 / Add event</button></div>'}
+          `<div class="empty">${t('emptyDay')}<br><br><button data-new="true">${t('addEvent')}</button></div>`}
         </div>`;
   $('#dayTitle').textContent =
-    `${date.getMonth() + 1}/${date.getDate()} · ${days[date.getDay()]}`;
+    `${date.getMonth() + 1}/${date.getDate()} · ${dayName(selected)}`;
   const total = daily.reduce((n, e) => n + minutes(e.end) - minutes(e.start), 0);
   $('#summary').textContent =
-    `${daily.length} 项安排 / events · ${(total / 60).toFixed(1)} 小时 / hours`;
+    t('summary', daily.length, (total / 60).toFixed(1));
   $('#agenda').innerHTML =
     daily
       .map(
@@ -153,12 +145,12 @@ function render() {
           /* HTML */ `<div class="agenda-item">
             <button data-id="${esc(e.id)}">
               <small>${e.start} — ${e.end}</small><strong>${esc(e.title)}</strong
-              ><small>${esc(e.location || '未设置地点 / No location')}</small>
+              ><small>${esc(e.location || t('noLocation'))}</small>
             </button>
           </div>`,
       )
       .join('') ||
-    '<div class="empty">暂无安排 / No events<br>从一件小事开始。<br>Start with one small plan.</div>';
+    `<div class="empty">${t('noEvents')}</div>`;
 }
 function openEditor(id) {
   editing = id || null;
@@ -183,7 +175,7 @@ function openEditor(id) {
   f.elements.repeat.checked = !!e?.repeat;
   $('#untilLabel').hidden = !f.elements.repeat.checked;
   $('#delete').hidden = !e;
-  $('#formTitle').textContent = e ? '编辑安排 / Edit event' : '新建安排 / New event';
+  $('#formTitle').textContent = e ? t('editEvent') : t('newEvent').replace(/^[+＋]\s*/, '');
   $('#error').textContent = '';
   dialog.showModal();
 }
@@ -191,7 +183,7 @@ function persist(next) {
   localStorage.setItem(storageKey, JSON.stringify(next));
   events = next;
   render();
-  $('#notice').textContent = '已保存到本机 / Saved on this device';
+  $('#notice').textContent = t('saved');
 }
 $('#add').onclick = () => openEditor();
 $('#close').onclick = $('#cancel').onclick = () => dialog.close();
@@ -213,7 +205,7 @@ f.onsubmit = (event) => {
     if (
       conflicts.length &&
       !confirm(
-        `与以下安排冲突 / Conflicts with:\n${conflicts.map((e) => e.title).join('\n')}\n\n仍然保存？ / Save anyway?`,
+        t('confirmConflict', conflicts.map((e) => e.title).join('\n')),
       )
     )
       return;
@@ -224,21 +216,21 @@ f.onsubmit = (event) => {
   } catch (error) {
     $('#error').textContent =
       error.name === 'QuotaExceededError'
-        ? '保存空间不足 / Storage is full'
-        : error.message || '保存失败 / Unable to save';
+        ? t('storageFull')
+        : errorText(error, 'saveFailed');
   }
 };
 $('#delete').onclick = () => {
   if (
     confirm(
-      '删除此安排？重复安排将删除整个系列。 / Delete this event? All occurrences in the series will be deleted.',
+      t('confirmDelete'),
     )
   ) {
     try {
       persist(events.filter((e) => e.id !== editing));
       dialog.close();
     } catch {
-      $('#error').textContent = '删除失败 / Unable to delete';
+      $('#error').textContent = t('deleteFailed');
     }
   }
 };
@@ -290,13 +282,19 @@ window.addEventListener('storage', (e) => {
     } catch {}
   }
 });
+applyStatic();
 render();
+$('#lang').onclick = () => {
+  setLang(lang === 'zh' ? 'en' : 'zh');
+  render();
+};
+onExternalChange(render);
 if (document.modelContext?.registerTool) {
   try {
     Promise.resolve(
       document.modelContext.registerTool({
         name: 'start_event_creation',
-        title: '添加安排 / Add event',
+        title: 'Add event',
         description: 'Open the event form for the selected date; does not save an event.',
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         annotations: { readOnlyHint: false },
@@ -330,11 +328,9 @@ $('#runExport').onclick = async () => {
     else {
       await downloadPdf(events, selected);
     }
-    $('#exportStatus').textContent =
-      '已生成文件，请查看下载 / File generated; check downloads';
+    $('#exportStatus').textContent = t('exported');
   } catch (error) {
-    $('#exportStatus').textContent =
-      error.message || '导出失败，请重试 / Export failed; try again';
+    $('#exportStatus').textContent = errorText(error, 'exportFailed');
   } finally {
     button.disabled = false;
   }

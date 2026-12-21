@@ -81,8 +81,24 @@ header {
   font-size: 14px;
   color: #758196;
 }
-header > .primary {
+header > .home-link {
   margin-left: auto;
+  color: #5a6880;
+  font-size: 14px;
+  text-decoration: none;
+}
+header > .home-link:hover {
+  color: #245de2;
+}
+header > .lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 52px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
 }
 main {
   max-width: 1600px;
@@ -473,6 +489,7 @@ form textarea {
     gap: 8px;
   }
   .badge,
+  .home-link,
   .storage {
     display: none;
   }
@@ -673,4 +690,17 @@ form textarea {
   #printSchedule article {
     break-inside: avoid;
   }
+}
+
+@media (max-width: 600px) {
+  header > .lang {
+    margin-left: auto;
+  }
+}
+header > .lang svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
 }

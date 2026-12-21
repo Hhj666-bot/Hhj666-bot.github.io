@@ -1,19 +1,11 @@
 import { singlePagePdf } from './pdf.mjs';
 import { weekDates, occurs, exportWeek } from './model.mjs';
+import { t } from './i18n.mjs';
 
-const weekdays = [
-  '周一 / Mon',
-  '周二 / Tue',
-  '周三 / Wed',
-  '周四 / Thu',
-  '周五 / Fri',
-  '周六 / Sat',
-  '周日 / Sun',
-];
 export function weeklyData(events, selected) {
   return weekDates(selected).map((date, index) => ({
     date,
-    label: weekdays[index],
+    label: t('exDays')[index],
     events: events
       .filter((event) => occurs(event, date))
       .sort((a, b) => a.start.localeCompare(b.start)),
@@ -32,7 +24,7 @@ function download(blob, name) {
 export function downloadCalendar(events, selected) {
   const dates = weekDates(selected);
   download(
-    new Blob([exportWeek(events, selected)], { type: 'text/calendar;charset=utf-8' }),
+    new Blob([exportWeek(events, selected, new Date(), t('calName'))], { type: 'text/calendar;charset=utf-8' }),
     `Dayline-${dates[0]}-${dates[6]}.ics`,
   );
 }
@@ -58,7 +50,7 @@ export async function downloadPng(events, selected) {
   const week = weeklyData(events, selected);
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
-  if (!ctx) throw Error('无法创建图片 / Unable to create image');
+  if (!ctx) throw Error('exNoImage');
   const width = 1820,
     column = 248,
     padding = 42;
@@ -70,10 +62,10 @@ export async function downloadPng(events, selected) {
         event.start + '–' + event.end,
         ...wrapText(ctx, event.title, column - 28),
         ...(event.location
-          ? wrapText(ctx, '地点 / Location: ' + event.location, column - 28)
+          ? wrapText(ctx, t('exLocation') + event.location, column - 28)
           : []),
         ...(event.notes
-          ? wrapText(ctx, '备注 / Notes: ' + event.notes, column - 28)
+          ? wrapText(ctx, t('exNotes') + event.notes, column - 28)
           : []),
       ],
     })),
@@ -85,16 +77,16 @@ export async function downloadPng(events, selected) {
     ),
   );
   if (height > 16000)
-    throw Error('本周内容过多，请选择 PDF / Too much content for one image; choose PDF');
+    throw Error('exTooTall');
   canvas.width = width;
   canvas.height = height;
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, width, height);
   ctx.fillStyle = '#182b42';
   ctx.font = 'bold 32px sans-serif';
-  ctx.fillText('日程线 · 每周行程 / Dayline · Weekly schedule', padding, 58);
+  ctx.fillText(t('exScheduleTitle'), padding, 58);
   ctx.font = '20px sans-serif';
-  ctx.fillText(`${week[0].date} — ${week[6].date} · 本地时间 / Local time`, padding, 99);
+  ctx.fillText(`${week[0].date} — ${week[6].date} · ${t('exLocalTime')}`, padding, 99);
   week.forEach((day, i) => {
     const x = padding + i * column;
     ctx.fillStyle = '#245de2';
@@ -105,7 +97,7 @@ export async function downloadPng(events, selected) {
     let y = 202;
     if (!columns[i].length) {
       ctx.fillStyle = '#687b93';
-      ctx.fillText('暂无安排 / No events', x + 8, y + 26);
+      ctx.fillText(t('exNoEvents'), x + 8, y + 26);
     }
     for (const card of columns[i]) {
       const h = card.lines.length * 28 + 24;
@@ -120,7 +112,7 @@ export async function downloadPng(events, selected) {
     }
   });
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
-  if (!blob) throw Error('图片生成失败 / Image generation failed');
+  if (!blob) throw Error('exImageFailed');
   download(blob, `Dayline-${week[0].date}-${week[6].date}.png`);
 }
 
@@ -132,7 +124,7 @@ export async function downloadPdf(events, selected) {
   canvas.width = 2526;
   canvas.height = 1786;
   const ctx = canvas.getContext('2d');
-  if (!ctx) throw Error('无法创建 PDF / Unable to create PDF');
+  if (!ctx) throw Error('exNoPdf');
   const left = 65,
     top = 258,
     right = 2466,
@@ -142,10 +134,10 @@ export async function downloadPdf(events, selected) {
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = '#182b42';
   ctx.font = 'bold 48px sans-serif';
-  ctx.fillText('日程线 · 每周课表 / Dayline · Weekly planner', 65, 89);
+  ctx.fillText(t('exPlannerTitle'), 65, 89);
   ctx.font = '27px sans-serif';
   ctx.fillStyle = '#536985';
-  ctx.fillText(`${week[0].date} — ${week[6].date}  ·  本地时间 / Local time`, 65, 142);
+  ctx.fillText(`${week[0].date} — ${week[6].date}  ·  ${t('exLocalTime')}`, 65, 142);
   ctx.fillStyle = '#edf3ff';
   ctx.fillRect(left, 176, right - left, top - 176);
   week.forEach((day, index) => {
@@ -173,7 +165,7 @@ export async function downloadPdf(events, selected) {
     if (!day.events.length) {
       ctx.fillStyle = '#687b93';
       ctx.font = '24px sans-serif';
-      ctx.fillText('暂无安排 / No events', x + 10, y + 32);
+      ctx.fillText(t('exNoEvents'), x + 10, y + 32);
       return;
     }
     // Fit the entire day on the page; shorten long details only when necessary.
@@ -204,7 +196,7 @@ export async function downloadPdf(events, selected) {
     const maximumLines = Math.floor((available / cards.length - 32) / lineHeight);
     if (maximumLines < 2) {
       throw Error(
-        '单日事项过多，无法清晰放入一页；请使用 PNG 或 ICS。 / Too many daily events for a readable single page; use PNG or ICS.',
+        'exTooMany',
       );
     }
     for (const { event, lines } of cards) {
@@ -237,15 +229,15 @@ export async function downloadPdf(events, selected) {
   ctx.font = '21px sans-serif';
   ctx.fillText(
     abbreviated
-      ? '空间有限，部分文字已省略；完整内容请查看应用或 ICS。 / Some text shortened; full details in app or ICS.'
-      : '课程 / Course · 学习 / Study · 生活 / Life',
+      ? t('exShortened')
+      : t('exLegend'),
     65,
     1736,
   );
   const image = await new Promise((resolve) =>
     canvas.toBlob(resolve, 'image/jpeg', 0.97),
   );
-  if (!image) throw Error('PDF 生成失败 / PDF generation failed');
+  if (!image) throw Error('exPdfFailed');
   const pdf = singlePagePdf(
     new Uint8Array(await image.arrayBuffer()),
     canvas.width,
