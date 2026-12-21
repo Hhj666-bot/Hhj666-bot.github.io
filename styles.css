@@ -630,3 +630,13 @@ h1, h2, h3, .title { letter-spacing: -0.02em; }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .section-head { background: var(--sky-1) !important; backdrop-filter: none !important; }
 }
+
+/* Contact cards. */
+.contact-card { gap: 6px; text-decoration: none; }
+.contact-card .contact-label { color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+.contact-card strong { font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+.contact-card:hover strong { color: var(--accent-text); }
+#contact { padding-bottom: clamp(56px, 8vh, 88px); }
+@media (max-width: 560px) {
+  .top nav a[href="#research"] { display: none; }
+}
