@@ -3,7 +3,8 @@
 
   const root = document.documentElement;
   const THEME_KEY = 'theme';
-  const LANG_KEY = 'lang';
+  // Renamed from 'lang' so earlier visitors start in English again.
+  const LANG_KEY = 'site-lang';
 
   function loadSetting(key) {
     try {

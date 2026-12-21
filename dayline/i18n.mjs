@@ -1,5 +1,5 @@
 // English by default; the choice is shared with the portfolio home page (same "lang" key).
-const KEY = 'lang';
+const KEY = 'site-lang';
 
 function stored() {
   try {
